@@ -9,10 +9,14 @@ Complete API documentation auto-generated from source code.
    :maxdepth: 2
 
    signals
+   measurement_noise
    matrix
    pulsar
    solar
    deterministic
    likelihood
+   packed
    prior
    const
+   recipes
+   summary

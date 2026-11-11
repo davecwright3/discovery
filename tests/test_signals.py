@@ -1128,8 +1128,10 @@ class TestMakegpImproper:
         assert isinstance(gp, matrix.ConstantGP)
         # the basis must be passed straight through, not copied or re-orthonormalised
         assert gp.F is fmat
-        # ConstantGP deliberately carries no `index`; matrix.CompoundGP branches on it
-        assert not hasattr(gp, 'index')
+        # the constant improper GP carries a coefficient `index` (used by
+        # discovery.summary and merged by CompoundGP) like the variable path
+        k = fmat.shape[1]
+        assert gp.index == {f'{psr.name}_improperGP_coefficients({k})': slice(0, k)}
         assert gp.name == psr.name and gp.gpname == 'improperGP'
 
     def test_variable_flag_is_unchanged(self, psr):
